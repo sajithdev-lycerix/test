@@ -1,0 +1,23 @@
+name: Actions Trigger Test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show basic info
+        run: |
+          echo "Triggered by: ${{ github.event_name }}"
+          echo "Repo: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Commit: ${{ github.sha }}"
+          date
+      - name: Simple success check
+        run: |
+          echo "Hello from GitHub Actions ✅"
+          exit 0
